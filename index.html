@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tom & Summer | Wedding Invitation</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #faf6f0;
+  color: #49382f;
+}
+
+/* COVER */
+.cover {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+
+  background:
+    linear-gradient(
+      rgba(40,25,20,.45),
+      rgba(40,25,20,.55)
+    ),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80");
+
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.cover-content {
+  animation: fadeIn 1.5s ease;
+}
+
+.cover small {
+  letter-spacing: 5px;
+}
+
+.cover h1 {
+  font-size: 65px;
+  font-weight: normal;
+  margin: 20px 0 5px;
+}
+
+.cover h2 {
+  font-weight: normal;
+  font-size: 30px;
+}
+
+.cover p {
+  margin: 25px 0;
+}
+
+.open-btn {
+  border: none;
+  background: white;
+  color: #5c4639;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  transform: scale(1.07);
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+
+  background: rgba(255,255,255,.94);
+  padding: 12px 18px;
+  border-radius: 40px;
+
+  box-shadow: 0 5px 25px rgba(0,0,0,.15);
+}
+
+nav a {
+  color: #49382f;
+  text-decoration: none;
+  margin: 0 9px;
+  font-size: 13px;
+}
+
+/* SECTION */
+section {
+  min-height: 100vh;
+  padding: 90px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+}
+
+/* HOME */
+.home {
+  background: #fffaf5;
+}
+
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.names {
+  margin: 25px 0;
+}
+
+.names h2 {
+  font-size: 52px;
+  font-weight: normal;
+}
+
+.and {
+  color: #a88365;
+  font-size: 32px;
+  margin: 5px;
+}
+
+.quote {
+  max-width: 600px;
+  margin: 30px auto;
+  line-height: 1.9;
+}
+
+/* COUNTDOWN */
+.countdown-title {
+  margin-top: 45px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.time {
+  width: 82px;
+  padding: 15px 8px;
+  background: #674c3c;
+  color: white;
+  border-radius: 12px;
+}
+
+.time span {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.time small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* COUPLE */
+.couple {
+  background: #eee3d8;
+}
+
+.couple-card {
+  background: white;
+  padding: 45px 25px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.1);
+}
+
+.couple-card h2 {
+  font-size: 40px;
+  font-weight: normal;
+  margin: 15px;
+}
+
+/* EVENT */
+.event {
+  background: #fffaf5;
+}
+
+.event-card {
+  background: #eee3d8;
+  padding: 45px 25px;
+  border-radius: 25px;
+  margin-top: 30px;
+}
+
+.event-card h2 {
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.event-card p {
+  line-height: 2;
+}
+
+.location-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 25px;
+  background: #674c3c;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+/* RSVP */
+.rsvp {
+  background: #eee3d8;
+}
+
+form {
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+
+  border: 1px solid #d5c2b2;
+  border-radius: 10px;
+
+  font-family: Georgia, serif;
+}
+
+textarea {
+  height: 110px;
+  resize: none;
+}
+
+form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+
+  background: #674c3c;
+  color: white;
+  font-size: 16px;
+}
+
+/* FOOTER */
+footer {
+  padding: 50px 20px 100px;
+  background: #49372d;
+  color: white;
+  text-align: center;
+}
+
+footer h2 {
+  font-size: 35px;
+  font-weight: normal;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+
+  .cover h1 {
+    font-size: 48px;
+  }
+
+  .cover h2 {
+    font-size: 23px;
+  }
+
+  .names h2 {
+    font-size: 42px;
+  }
+
+  nav a {
+    margin: 0 5px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="cover">
+
+  <div class="cover-content">
+
+    <small>THE WEDDING OF</small>
+
+    <h1>Tom & Summer</h1>
+
+    <h2>Senin, 17 Agustus 2026</h2>
+
+    <p>
+      Dengan penuh kebahagiaan,
+      kami mengundang Anda.
+    </p>
+
+    <button class="open-btn"
+      onclick="bukaUndangan()">
+      💌 Buka Undangan
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#couple">Mempelai</a>
+  <a href="#event">Acara</a>
+  <a href="#rsvp">RSVP</a>
+</nav>
+
+
+<!-- HOME -->
+<section class="home" id="home">
+
+  <div class="container">
+
+    <p class="subtitle">
+      THE WEDDING OF
+    </p>
+
+    <div class="names">
+
+      <h2>Tom</h2>
+
+      <div class="and">&</div>
+
+      <h2>Summer</h2>
+
+    </div>
+
+    <p class="quote">
+      "Dua hati, satu cerita, dan sebuah
+      perjalanan baru yang akan dimulai
+      bersama."
+    </p>
+
+    <h3 class="countdown-title">
+      Menuju Hari Bahagia
+    </h3>
+
+    <div class="countdown">
+
+      <div class="time">
+        <span id="days">00</span>
+        <small>HARI</small>
+      </div>
+
+      <div class="time">
+        <span id="hours">00</span>
+        <small>JAM</small>
+      </div>
+
+      <div class="time">
+        <span id="minutes">00</span>
+        <small>MENIT</small>
+      </div>
+
+      <div class="time">
+        <span id="seconds">00</span>
+        <small>DETIK</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MEMPELAI -->
+<section class="couple" id="couple">
+
+  <div class="container">
+
+    <p class="subtitle">THE HAPPY COUPLE</p>
+
+    <div class="couple-card">
+
+      <h2>Tom</h2>
+
+      <p>
+        Putra dari keluarga tercinta
+      </p>
+
+      <br>
+
+      <div class="and">&</div>
+
+      <h2>Summer</h2>
+
+      <p>
+        Putri dari keluarga tercinta
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ACARA -->
+<section class="event" id="event">
+
+  <div class="container">
+
+    <p class="subtitle">SAVE THE DATE</p>
+
+    <h2 style="margin-top:15px;">
+      Hari Bahagia Kami
+    </h2>
+
+    <div class="event-card">
+
+      <h2>💍 Pernikahan</h2>
+
+      <p>
+        <strong>Senin, 17 Agustus 2026</strong>
+      </p>
+
+      <p>
+        ⏰ 08.00 WIB - selesai
+      </p>
+
+      <br>
+
+      <p>
+        📍 <strong>
+        Wanitatama Museum, Hotel & Conventions
+        </strong>
+      </p>
+
+      <p>
+        Jl. Laksda Adisucipto No. 88,
+        Yogyakarta
+      </p>
+
+      <a
+        class="location-btn"
+        href="https://share.google/pHqpIRTQ0EIgvByhQ"
+        target="_blank">
+
+        📍 Buka Lokasi
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RSVP -->
+<section class="rsvp" id="rsvp">
+
+  <div class="container">
+
+    <p class="subtitle">
+      KONFIRMASI KEHADIRAN
+    </p>
+
+    <h2 style="margin-top:15px;">
+      RSVP
+    </h2>
+
+    <p style="margin-top:15px;">
+      Kehadiran Anda merupakan kebahagiaan
+      bagi kami.
+    </p>
+
+    <form onsubmit="kirimRSVP(event)">
+
+      <input
+        type="text"
+        id="nama"
+        placeholder="Nama Anda"
+        required>
+
+      <select id="hadir" required>
+
+        <option value="">
+          Konfirmasi Kehadiran
+        </option>
+
+        <option value="Hadir">
+          Saya akan hadir
+        </option>
+
+        <option value="Tidak Hadir">
+          Maaf, saya tidak dapat hadir
+        </option>
+
+      </select>
+
+      <textarea
+        id="pesan"
+        placeholder="Ucapan untuk Tom & Summer">
+      </textarea>
+
+      <button type="submit">
+        Kirim Konfirmasi
+      </button>
+
+    </form>
+
+    <p id="hasil"></p>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <h2>Tom & Summer</h2>
+
+  <br>
+
+  <p>
+    Terima kasih atas doa dan kehadiran Anda ❤️
+  </p>
+
+  <br>
+
+  <small>
+    Senin, 17 Agustus 2026
+  </small>
+
+</footer>
+
+
+<script>
+
+/* BUKA UNDANGAN */
+
+function bukaUndangan() {
+
+  document
+    .getElementById("home")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+
+}
+
+
+/* COUNTDOWN */
+
+const target =
+  new Date("August 17, 2026 08:00:00").getTime();
+
+const timer =
+  setInterval(function() {
+
+    const now =
+      new Date().getTime();
+
+    const distance =
+      target - now;
+
+    if (distance <= 0) {
+
+      clearInterval(timer);
+
+      document.getElementById("days").innerHTML = "00";
+      document.getElementById("hours").innerHTML = "00";
+      document.getElementById("minutes").innerHTML = "00";
+      document.getElementById("seconds").innerHTML = "00";
+
+      return;
+    }
+
+    const days =
+      Math.floor(
+        distance /
+        (1000 * 60 * 60 * 24)
+      );
+
+    const hours =
+      Math.floor(
+        (distance %
+        (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+      );
+
+    const minutes =
+      Math.floor(
+        (distance %
+        (1000 * 60 * 60)) /
+        (1000 * 60)
+      );
+
+    const seconds =
+      Math.floor(
+        (distance %
+        (1000 * 60)) /
+        1000
+      );
+
+    document.getElementById("days")
+      .innerHTML =
+      String(days).padStart(2, "0");
+
+    document.getElementById("hours")
+      .innerHTML =
+      String(hours).padStart(2, "0");
+
+    document.getElementById("minutes")
+      .innerHTML =
+      String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds")
+      .innerHTML =
+      String(seconds).padStart(2, "0");
+
+  }, 1000);
+
+
+/* RSVP */
+
+function kirimRSVP(event) {
+
+  event.preventDefault();
+
+  const nama =
+    document.getElementById("nama").value;
+
+  const hadir =
+    document.getElementById("hadir").value;
+
+  document.getElementById("hasil")
+    .innerHTML =
+    "Terima kasih, " +
+    nama +
+    "! Konfirmasi kamu: " +
+    hadir +
+    " ❤️";
+
+}
+
+</script>
+
+</body>
+</html>
